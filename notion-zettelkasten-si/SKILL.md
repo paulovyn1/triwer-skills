@@ -12,7 +12,7 @@ description: >
   Produto do zero (isso é trabalho de outras skills) — aqui a skill só captura, classifica
   e conecta conhecimento dentro do Acervo já existente.
 compatibility: Claude Desktop, Claude Code, claude.ai
-metadata: "v1.1.1 — julho 2026 — adiciona verificação automática de versão no BOOT (ver CHANGELOG.md). v1.1 — julho 2026 — adaptado ao padrão do ecossistema (onboarding, memoria.md)"
+metadata: "v1.2.0 — dezembro 2026 — modo script opcional (scripts/notion.py) para buscar e ler o Notion pela API, economizando token. v1.1.1 — julho 2026 — adiciona verificação automática de versão no BOOT (ver CHANGELOG.md). v1.1 — julho 2026 — adaptado ao padrão do ecossistema (onboarding, memoria.md)"
 ---
 
 # Skill: Notion Zettelkasten — Acervo do Aluno (Sim Inevitável)
@@ -84,6 +84,20 @@ Claude Desktop: Settings → Connectors → `https://mcp.notion.com/mcp`;
 claude.ai: Settings → Connectors → Notion; Claude Code:
 `claude mcp add --transport http notion https://mcp.notion.com/mcp` → `/mcp`)
 e aguarde confirmação antes de continuar.
+
+## Como acessar o Notion: script primeiro, MCP só para ajuste pontual
+
+`S` = pasta desta skill. Buscar e ler o Acervo pelo MCP gasta muito token: o texto das páginas entra no contexto e é relido a cada turno. Pelo script, o conteúdo vai para um arquivo e só contagens e caminhos voltam para a conversa.
+
+Antes da primeira busca ou leitura numa conversa, rode `python "S/scripts/notion.py" teste` (Mac/Linux: `python3`).
+
+- **Respondeu `ok: integracao ...`:** modo script. Leia `references/comandos-notion-py.md` e use o script para buscar, ler e consultar bancos (Passo 0, checagem de duplicata, Passo 4).
+- **Erro de token (`NOTION_API_TOKEN nao definida`) ou Python indisponível:** modo MCP. Pergunte **uma vez por conversa**, nestas palavras ou parecidas: "Dá para economizar bastante do seu limite de uso conectando a API do Notion ao Claude. Leva uns 5 minutos e é uma vez só. Quer que eu te explique o passo a passo?" **Só se o aluno disser sim**, leia `references/conectar-api-notion.md` e mande o passo a passo, adaptado ao sistema dele. Se disser não, siga pelo MCP e não pergunte de novo nessa conversa. Nunca peça o token no chat.
+- **Qualquer outro erro do script:** consulte a tabela de erros no `conectar-api-notion.md`.
+
+**Criar e editar páginas do Acervo continua pelo MCP** (`notion-create-pages`, `notion-update-page`), porque o script não cria nota com Âncora e menções. Esse é o uso pontual do MCP. No modo MCP, leia só a database filtrada e a página candidata, como o Passo 4 manda.
+
+---
 
 ## Passo 0 — Localizar a estrutura do Acervo (só na primeira vez por workspace)
 
@@ -344,6 +358,9 @@ sem precisar ler o Acervo inteiro.
 ---
 
 ## Referências
+- `scripts/notion.py` → busca e leitura por API (modo script)
+- `references/comandos-notion-py.md` → comandos do script
+- `references/conectar-api-notion.md` → passo a passo para o aluno conectar a própria API (só enviar se ele aceitar)
 - `references/diagramacao.md` → regras completas de formatação visual (Manual de
   Diagramação Triwer, adaptado)
 

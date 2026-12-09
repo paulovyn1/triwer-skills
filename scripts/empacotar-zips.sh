@@ -28,6 +28,7 @@ SKILLS=(
     "carrossel-triwer"
     "cta-triwer"
     "notion-zettelkasten-si"
+    "obsidian-zettelkasten"
 )
 
 echo ""

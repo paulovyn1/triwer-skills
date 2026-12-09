@@ -28,6 +28,7 @@ rodadas pelo menos uma vez.
 | 10 | **carrossel-triwer** | Gera o carrossel completo (framework DOPA) usando tudo que as skills anteriores já mapearam. |
 | 11 | **cta-triwer** | Decide se o carrossel leva Manychat, escolhe a isca certa e escreve os slides finais (09-10). |
 | — | **notion-zettelkasten-si** | Comportamento contínuo (não precisa comando): transforma qualquer conversa em notas conectadas no Acervo Notion do aluno. |
+| — | **obsidian-zettelkasten** | Comportamento contínuo (não precisa comando): toda nota que o Claude grava no seu Obsidian sai no método Zettelkasten, com frontmatter certo, links no corpo, Âncora, sem duplicata e validada em disco. No primeiro uso descobre onde fica o seu vault. |
 | — | **leitura-ativa** | Comportamento contínuo (não precisa comando): processa uma leitura completa (artigo, livro, aula, podcast) em notas do Acervo — Obsidian ou Notion, à escolha do aluno — e conduz sessão socrática para transformar reflexão pessoal em notas permanentes. |
 | — | **pagina-links-triwer** | Construtor da página de links da bio (estilo Linktree, com identidade e animações de página de verdade): levanta os links, define prioridade, escreve os textos curtos e entrega em HTML único ou React, com publicação na Vercel. Aciona por pedido ("monta minha página de links"). |
 | — | **pagina-paquera-triwer** | Construtor da página de vendas do produto paquera / low ticket (e-book, guia, kit, mini curso): coleta insumos, escreve a copy no modelo Pitstop e monta a página em HTML único ou React. Aciona por pedido ("monta a página do meu produto paquera"). |
@@ -122,7 +123,7 @@ irm https://raw.githubusercontent.com/paulovyn1/triwer-skills/main/scripts/insta
 
 Troque `<skill>` por: `onboarding`, `dexter`, `drhouse`, `oraculo`, `sexy`,
 `prisma`, `historias`, `mdi`, `carrossel`, `cta`, `zettelkasten`,
-`pagina-links`, `pagina-paquera`, `ticket-medio`, `criar-aula`, `mind`,
+`obsidian-zettelkasten`, `pagina-links`, `pagina-paquera`, `ticket-medio`, `criar-aula`, `mind`,
 `leitura-ativa`, `edicao-motion`, `rastreio-meta`, `eduzz-pixel`. A `estilo-forge` tem instalador próprio, num caminho
 diferente:
 
@@ -243,7 +244,7 @@ prisma-triwer → historias-triwer (roda sozinha, sem comando) → mdi-triwer �
 carrossel-triwer → cta-triwer
 ```
 
-`historias-triwer`, `notion-zettelkasten-si` e `leitura-ativa` não precisam de
+`historias-triwer`, `notion-zettelkasten-si`, `obsidian-zettelkasten` e `leitura-ativa` não precisam de
 comando — depois de instaladas, ficam atentas durante qualquer conversa e
 oferecem agir quando fizer sentido (contar um caso real, pedir para salvar
 algo no Notion, processar um artigo/livro/aula lido).
@@ -318,8 +319,11 @@ Se preferir copiar os arquivos você mesmo:
   permitir upload manual no claude.ai (Opção C acima).
 - `docs/superpowers/plans/` — plano de arquitetura completo do ecossistema:
   decisões tomadas, bugs encontrados e corrigidos, e o que ainda falta.
-- `obsidian-zettelkasten/` fica de fora deste repositório (tem GitHub
-  próprio) — é uma ferramenta interna, não faz parte do ecossistema do aluno.
+- `obsidian-zettelkasten/` é a versão do aluno: sem caminho, pasta ou dado de
+  ninguém. O vault é descoberto no primeiro uso e guardado em `memoria.md`. A
+  cópia de trabalho da Milena (com o vault dela) fica só na máquina dela, nunca
+  neste repositório. O repositório antigo `paulovyn1/obsidian-zettelkasten`
+  (v2.0.0) não recebe mais atualização.
 
 ---
 

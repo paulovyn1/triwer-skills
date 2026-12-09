@@ -13,7 +13,7 @@
 # cada skill nunca é sobrescrito.
 #
 # O que este script faz (leia antes de rodar):
-#   - Baixa, um de cada vez, os 19 instaladores individuais abaixo do
+#   - Baixa, um de cada vez, os 21 instaladores individuais abaixo do
 #     repositório público https://github.com/paulovyn1/triwer-skills e
 #     salva cada um num arquivo temporário antes de rodar -- nada é
 #     executado sem primeiro existir em disco, então dá pra abrir e ler
@@ -68,6 +68,8 @@ INSTALLERS=(
     "Criar Aula|main/scripts/instalar-criar-aula-mac.sh"
     "Mapa Mental (MindMeister)|main/scripts/instalar-mind-mac.sh"
     "Edição com Motion (Claude Code)|main/scripts/instalar-edicao-motion-mac.sh"
+    "Rastreio Meta (Pixel + CAPI + GTM)|main/scripts/instalar-rastreio-meta-mac.sh"
+    "Pixel na Eduzz|main/scripts/instalar-eduzz-pixel-mac.sh"
 )
 
 TOTAL=${#INSTALLERS[@]}

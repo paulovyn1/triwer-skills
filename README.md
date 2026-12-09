@@ -9,7 +9,7 @@ conteúdo personalizado (carrosséis, CTAs) em vez de genérico.
 
 ## O que está incluído
 
-19 skills, cada uma com uma responsabilidade específica. A tabela segue a
+21 skills, cada uma com uma responsabilidade específica. A tabela segue a
 ordem recomendada de uso — não precisa instalar todas de uma vez, mas cada
 skill de conteúdo (Carrossel) depende de algumas anteriores já terem sido
 rodadas pelo menos uma vez.
@@ -35,6 +35,8 @@ rodadas pelo menos uma vez.
 | — | **criar-aula-triwer** | Construtor de aula do seu produto (curso, mentoria, live com venda): reconcilia material disperso, valida padrões contra casos reais, monta aula ao vivo na sequência de 7 movimentos com pitch no meio e entrega o roteiro em versões e o material final. Aciona por pedido ("monta minha aula"). |
 | — | **mind-triwer** | Gera o mapa mental da aula ou live pronto para importar no MindMeister (.mind), no seu tom, e entrega só o ramo novo quando o mapa já foi personalizado. Aciona por pedido ("transforma isso em mapa mental"). |
 | — | **edicao-motion-triwer** | Edição de vídeo vertical (Reels, anúncio, VSL curta, vídeo narrado) com motion: cortes de silêncio e gagueira, voz tratada, legenda animada no tempo da fala, painéis animados, trilha escolhida pela emoção e efeitos sonoros, com catálogo de 7 estilos de edição e preferências que a skill aprende a cada ajuste. **Só no Claude Code** (ver [Requisitos da edicao-motion-triwer](#requisitos-da-edicao-motion-triwer-edição-de-vídeo)). Aciona por pedido ("edita esse vídeo"). |
+| — | **rastreio-meta-triwer** | Configura (ou conserta) o rastreamento do Pixel da Meta com API de Conversões pelo servidor, GA4 e Stape, tudo pelo Google Tag Manager, para cada evento chegar à Meta uma vez só, sem duplicar, e com nota de qualidade melhor. Modo 1: o Claude assume o navegador e faz o passo a passo; Modo 2: guia você clique a clique (o token e as senhas são sempre seus). Aciona por pedido ("configura meu pixel", "API de conversões"). |
+| — | **eduzz-pixel-triwer** | Configura o Pixel da Meta (com API de Conversões) e o GA4 dentro de cada produto da Eduzz, tira o que duplica (Universal Analytics, GTM, Google Ads sem uso) e confere no checkout real se "Iniciar finalização" e "Compra" chegam uma vez só. Mesmos dois modos. Aciona por pedido ("pixel na Eduzz"). |
 
 `carrossel-triwer` → `cta-triwer` é um pipeline automático (handoff direto).
 As demais são independentes entre si, mas leem o que as anteriores já
@@ -100,7 +102,7 @@ curl -fsSL https://raw.githubusercontent.com/paulovyn1/triwer-skills/main/script
 irm https://raw.githubusercontent.com/paulovyn1/triwer-skills/main/scripts/instalar-tudo-windows.ps1 | iex
 ```
 
-Instala (ou atualiza) as 19 skills em sequência. Rodar de novo no futuro só
+Instala (ou atualiza) as 21 skills em sequência. Rodar de novo no futuro só
 atualiza o que tiver versão nova.
 
 ### Opção B — Uma skill por vez
@@ -121,7 +123,7 @@ irm https://raw.githubusercontent.com/paulovyn1/triwer-skills/main/scripts/insta
 Troque `<skill>` por: `onboarding`, `dexter`, `drhouse`, `oraculo`, `sexy`,
 `prisma`, `historias`, `mdi`, `carrossel`, `cta`, `zettelkasten`,
 `pagina-links`, `pagina-paquera`, `ticket-medio`, `criar-aula`, `mind`,
-`leitura-ativa`, `edicao-motion`. A `estilo-forge` tem instalador próprio, num caminho
+`leitura-ativa`, `edicao-motion`, `rastreio-meta`, `eduzz-pixel`. A `estilo-forge` tem instalador próprio, num caminho
 diferente:
 
 ```bash
@@ -246,6 +248,8 @@ comando — depois de instaladas, ficam atentas durante qualquer conversa e
 oferecem agir quando fizer sentido (contar um caso real, pedir para salvar
 algo no Notion, processar um artigo/livro/aula lido).
 
+`rastreio-meta-triwer` e `eduzz-pixel-triwer` também não dependem do Notion nem das outras skills: use quando for configurar o rastreamento (site, GTM, Stape, Eduzz). Primeiro o rastreio do site, depois o pixel dentro da Eduzz.
+
 `edicao-motion-triwer` não depende do Notion nem das outras skills: no Claude
 Code, abra a pasta do vídeo e peça ("edita esse vídeo no estilo Fala
 Dinâmica"). Suas preferências ficam em `~/.claude/edicao-motion-triwer/`,
@@ -286,6 +290,8 @@ rodar primeiro.
 ├── criar-aula-triwer/       SKILL.md, VERSION, memoria.md, references/
 ├── mind-triwer/             SKILL.md, VERSION, memoria.md, references/, assets/ (gerador gen_map.py)
 ├── edicao-motion-triwer/    SKILL.md, VERSION, estilos/, references/, scripts/, template/, biblioteca/
+├── rastreio-meta-triwer/    SKILL.md, VERSION, memoria.md, references/
+├── eduzz-pixel-triwer/      SKILL.md, VERSION, memoria.md, references/
 └── estilo-[seu-nome]/       gerada pela estilo-forge
 ```
 
